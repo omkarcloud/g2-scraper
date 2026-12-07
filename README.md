@@ -710,8 +710,8 @@ No parameters required.
 | Plan | Price | Requests/Month |
 |------|-------|----------------|
 | Free | $0 | 100 |
-| Grow | $48 | 15,000 |
-| Scale | $148 | 75,000 |
+| Grow | $48 | 6,000 |
+| Scale | $148 | 20,000 |
 
 1 API call = 1 request
 
