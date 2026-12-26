@@ -22,11 +22,11 @@
 
 G2 Scraper turns any G2 product page into clean JSON without the headache of blocks or managing proxies. Feed it a product slug or URL and get 40+ fields including G2 product details, reviews, pricing, and ratings.
 
-Every product also comes with its website and the contacts found on it — emails, phone numbers, social profiles, and the technologies it runs — extracted by our open-source [Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper). And since only ~2% of G2 products list a website on their profile, we use AI to find it for the rest (`likely_product_website`).
+Every product also comes with its website, and with `website_contacts_crawl_mode=homepage` the contacts found on it — emails, phone numbers, social profiles, and the technologies it runs — extracted by our open-source [Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper). And since only ~2% of G2 products list a website on their profile, we use AI to find it for the rest (`likely_product_website`).
 
 For reviews, G2 itself stops serving them after page 10 — when you paginate past that, we automatically combine multiple filters behind the scenes to keep the reviews coming, giving you more reviews than G2 provides on its own.
 
-- **Rated Excellent — 4.6 based on 25 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
+- **Rated Excellent — 4.7 based on 37 reviews** on [Trustpilot](https://www.trustpilot.com/review/omkar.cloud). Our open source work is sponsored by [1000+ devs on GitHub](https://github.com/sponsors/omkarcloud).
 
 [![Try the G2 Scraper API in the live playground — free, no signup](https://img.shields.io/badge/%E2%96%B6%20Playground-Run%20a%20live%20request%2C%20free-brightgreen?style=for-the-badge)](https://www.omkar.cloud/tools/g2-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=badge)
 
@@ -43,7 +43,7 @@ The same scraper is also available on **Apify**:
 One request to the G2 products API:
 
 ```
-GET https://g2-scraper.omkar.cloud/g2/products?product=postman
+GET https://g2-scraper.omkar.cloud/g2/products?product=postman&website_contacts_crawl_mode=homepage
 ```
 
 ```json
@@ -151,14 +151,14 @@ print(response.json())
 ▶ [Try it live in the Playground — no key needed →](https://www.omkar.cloud/tools/g2-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=endpoint-products)
 
 ```
-GET https://g2-scraper.omkar.cloud/g2/products?product=postman
+GET https://g2-scraper.omkar.cloud/g2/products?product=postman&website_contacts_crawl_mode=homepage
 ```
 
-Accepts a G2 product slug (`postman`) or full product link. Optional `website_contacts_crawl_mode` controls contact enrichment: `homepage` (default — scan the website's homepage), `deep` (also crawl its top contact-like pages: contact, about, careers, blog), or `off`.
+Accepts a G2 product slug (`postman`) or full product link. Optional `website_contacts_crawl_mode` turns on contact enrichment: `homepage` (scan the website's homepage) or `deep` (also crawl its top contact-like pages: contact, about, careers, blog). Default `off`: no website is crawled.
 
 #### Response
 
-Returns the product's website and the contacts found on it (emails, phone numbers, social profiles, and technologies as `website_contacts`), plus 40+ fields including rating, pricing plans, features, alternatives, comparisons, company details, and social profiles.
+Returns the product's website and, when `website_contacts_crawl_mode` is set, the contacts found on it (emails, phone numbers, social profiles, and technologies as `website_contacts`), plus 40+ fields including rating, pricing plans, features, alternatives, comparisons, company details, and social profiles.
 
 <details>
 <summary>Sample Response (click to expand)</summary>
@@ -731,7 +731,7 @@ Yes. The playground runs live requests in your browser — free, no account, no 
 
 ### How does the API find product emails, phone numbers, and social profiles?
 
-Only ~2% of G2 products list a website on their G2 profile. For the other 98%, we use AI to find the product's real website — returned as `likely_product_website`. That website is then crawled by our open-source **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)**, and every email, phone number, social profile, and technology it finds comes back as `website_contacts`, each with the source pages and an `is_likely_official` flag.
+Only ~2% of G2 products list a website on their G2 profile. For the other 98%, we use AI to find the product's real website — returned as `likely_product_website`. Set `website_contacts_crawl_mode` and that website is crawled by our open-source **[Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)**, and every email, phone number, social profile, and technology it finds comes back as `website_contacts`, each with the source pages and an `is_likely_official` flag.
 
 Want the same contact extraction for any website, free? **[Get the Website Email Contact Scraper on GitHub →](https://github.com/omkarcloud/website-email-contact-scraper)**
 
@@ -763,7 +763,7 @@ G2 itself stops serving reviews after page 10. When you paginate past that, we a
 - Product name, logo, description, and G2 link
 - Overall rating and total review count
 - The product's website — AI-found when the G2 profile doesn't list it (`likely_product_website`)
-- Website contacts — emails, phone numbers, social profiles, and technologies, extracted by our open-source [Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)
+- Website contacts (when `website_contacts_crawl_mode` is set) — emails, phone numbers, social profiles, and technologies, extracted by our open-source [Website Email Contact Scraper](https://github.com/omkarcloud/website-email-contact-scraper)
 - Pricing plans with features
 - Features and detailed feature scores (with % and review counts)
 - Alternatives and head-to-head comparisons
@@ -822,7 +822,7 @@ Prefer a walkthrough? Watch the complete API demo:
 Built by developers, for developers — when you reach out, you talk to the engineers who built the API, not a support script. Message us anytime and we'll solve your query within 1 working day.
 
 
-[![Contact Us on WhatsApp about G2 Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://api.whatsapp.com/send?phone=918178804274&text=I%20have%20a%20question%20about%20the%20G2%20Scraper%20API.)
+[![Contact Us on WhatsApp about G2 Scraper](https://raw.githubusercontent.com/omkarcloud/assets/master/images/whatsapp-us.png)](https://www.omkar.cloud/l/g2-scraper-github-whatsapp)
 
 Email: [happy.to.help@omkar.cloud](mailto:happy.to.help@omkar.cloud?subject=G2%20Scraper%20API%20Question)
 
