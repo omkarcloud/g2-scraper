@@ -32,9 +32,9 @@ For reviews, G2 itself stops serving them after page 10 — when you paginate pa
 
 [![Free Plan: 100 requests per month](https://img.shields.io/badge/Free%20tier-100%20requests%2Fmonth-blue?style=for-the-badge)](#pricing)
 
-The same scraper is also available on **Apify** and **RapidAPI**:
+The same scraper is also available on **Apify**:
 
-[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/g2-product-scraper) [![Run on RapidAPI](https://img.shields.io/badge/Run%20on-RapidAPI-blue?logo=rapidapi)](https://rapidapi.com/pradeepbardiya13/api/g2-data-api/playground/apiendpoint_452c117f-94ea-4d03-a158-4953226954aa)
+[![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-blue)](https://apify.com/omkar-cloud/g2-product-scraper)
 
 [![G2 Scraper API playground — run a live request in your browser, free, no signup](https://raw.githubusercontent.com/omkarcloud/g2-scraper/master/g2-scraper-playground.png)](https://www.omkar.cloud/tools/g2-scraper/playground?utm_source=github&utm_medium=cpc&utm_content=hero-image)
 
